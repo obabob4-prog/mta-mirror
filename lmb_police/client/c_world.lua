@@ -31,13 +31,8 @@ end
 local function ensureBlip()
     if W.blip and isElement(W.blip) then destroyElement(W.blip) end
     W.blip = nil
-    if not W.station then return end
-    local b = W.station.blip or {}
-    W.blip = createBlip(W.station.x, W.station.y, W.station.z, b.sprite or 30, 2,
-        b.color == 2 and 0 or 255, b.color == 2 and 120 or 255, b.color == 2 and 255 or 255, 255, 0, 800)
-    if W.blip then
-        setBlipVisibleDistance(W.blip, 800)
-    end
+    -- All persistent police blips are intentionally hidden so the city map
+    -- keeps its original look. Police actions still work via E / the UI.
 end
 
 local function setWaypoint(x, y, label)
@@ -191,25 +186,8 @@ addEventHandler("onClientRender", root, function()
         end
     end
 
-    -- exterior
-    if W.station and not W.station.open and pdim == 0 and pint == 0 then
-        local ex = { x = W.station.x, y = W.station.y, z = W.station.z, dimension = 0, interior = 0 }
-        drawPoint(ex, W.station.label or "LmB POLICE DEPARTMENT", "E - ENTER", "station")
-    end
-
-    -- interior
-    if W.points then
-        for name, pt in pairs(W.points) do
-            local hint = "E - INTERACT"
-            if name == "entrance" then hint = "E - EXIT" end
-            if name == "duty" then hint = "E - DUTY / TERMINAL" end
-            if name == "armory" then hint = "E - ARMOURY" end
-            if name == "garage" then hint = "E - GARAGE" end
-            if name == "chief" then hint = "E - COMMAND" end
-            if name == "cells" then hint = "E - HOLDING" end
-            drawPoint(pt, pt.label or name, hint, name)
-        end
-    end
+    -- All exterior and interior police world markers / 3D labels are hidden.
+    -- They only added visual clutter; interaction and UI still work as before.
 end)
 
 -- E key interaction
