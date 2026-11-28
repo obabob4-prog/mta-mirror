@@ -1,0 +1,41 @@
+<meta>
+    <info author="OpenCode" name="Realistic Dismemberment" version="1.0.0"
+          description="Independent knife-dismemberment system: real limb-removal DFF variants, detached limb meshes with COL, blood and death animation. No CLEO/ASI, no stock model replaced." />
+
+    <script src="config.lua" type="shared" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+
+    <file src="textures/artclown.txd" />
+
+    <!-- 16 real geometry variants: bit0=left arm, bit1=right arm,
+         bit2=left leg, bit3=right leg. -->
+    <file src="models/artclown_v0.dff" />
+    <file src="models/artclown_v1.dff" />
+    <file src="models/artclown_v2.dff" />
+    <file src="models/artclown_v3.dff" />
+    <file src="models/artclown_v4.dff" />
+    <file src="models/artclown_v5.dff" />
+    <file src="models/artclown_v6.dff" />
+    <file src="models/artclown_v7.dff" />
+    <file src="models/artclown_v8.dff" />
+    <file src="models/artclown_v9.dff" />
+    <file src="models/artclown_v10.dff" />
+    <file src="models/artclown_v11.dff" />
+    <file src="models/artclown_v12.dff" />
+    <file src="models/artclown_v13.dff" />
+    <file src="models/artclown_v14.dff" />
+    <file src="models/artclown_v15.dff" />
+
+    <!-- Detached limb meshes + their own collision for world physics. -->
+    <file src="models/limb_head.dff" />
+    <file src="models/limb_head.col" />
+    <file src="models/limb_arm_l.dff" />
+    <file src="models/limb_arm_l.col" />
+    <file src="models/limb_arm_r.dff" />
+    <file src="models/limb_arm_r.col" />
+    <file src="models/limb_leg_l.dff" />
+    <file src="models/limb_leg_l.col" />
+    <file src="models/limb_leg_r.dff" />
+    <file src="models/limb_leg_r.col" />
+</meta>
