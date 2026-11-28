@@ -2,7 +2,7 @@
 <config>
 
 	<!-- Use detailed Liberty City tracks radar for street-by-street F11/minimap navigation (worldSize 6000, center 0,0) -->
-	<map texture="tracks_radar.png" textureSize="2048" worldSize="6000" />
+	<map texture="zxal_tracks_radar.png" textureSize="2048" worldSize="6000" />
 
 	<appearance alpha="245" showStats="false" mapColorScale="1.0">
 		<waterColor r="77.3" g="87.1" b="85.1" a="0" />
