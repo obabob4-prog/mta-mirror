@@ -629,10 +629,10 @@ end
 
 local function applyQuality(forceRetry)
     local q = QUALITY[effectiveQuality] or QUALITY.medium
-    if forceRetry and postFailed then
-        postFailed = false
-    end
-
+    -- The cinematic.fx shader exceeds the ps_2_0 arithmetic limit on this GPU.
+    -- Retrying it on every quality change only spams the log and costs CPU,
+    -- so a failed compile stays failed for the session (manual retry remains
+    -- available by restarting the resource).
     postEnabled = q.post and not postFailed
     if postEnabled then
         createPost()
