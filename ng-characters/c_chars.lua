@@ -16,8 +16,13 @@ local scrW, scrH = guiGetScreenSize()
 -- MUST stay identical to the server-side lists in s_chars.lua.
 -- 2026-11-22: every playable model comes from D:\022\SKINS\skn\0 (41 packs).
 -- Ballas HD (210) removed: its DFF is rejected by engineReplaceModel on every client.
-local MALE_SKINS   = {14, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 37, 43, 44, 45, 46, 51, 52, 60, 252, 274}
+local MALE_SKINS   = {14, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33, 37, 43, 44, 45, 46, 50, 51, 52, 55, 60, 252, 274}
 local FEMALE_SKINS = {9, 10, 11, 12, 13, 31, 38, 39, 40, 41, 53, 54, 55, 56, 88, 93}
+-- Stored-only ID for the custom clown model (allocated at runtime by
+-- custom_playable_character). The real preview/spawn model is always 7.
+-- Re-enabled in MALE_SKINS so it appears in character creation again.
+local ART_CLOWN_SKIN = 900
+table.insert(MALE_SKINS, ART_CLOWN_SKIN)
 
 -- lookup used by the selection cards to pick the gender icon
 local FEMALE_SET = {}
@@ -35,6 +40,7 @@ local SKIN_NAMES = {
     [53] = "Pijama HD", [54] = "BySampaio HD", [55] = "LCPD Officer F1 HD", [56] = "Tattooed Girl HD",
     [60] = "Skin 60 HD", [88] = "Tourist Girl HD", [93] = "Kaine Goth HD",
     [252] = "Karakter 252 HD", [274] = "Male Surgeon HD",
+    [900] = "Art The Clown",
 }
 
 local RANDOM_FIRST_M = {"James", "Michael", "Franklin", "Trevor", "Lester", "Lamar",
@@ -407,6 +413,25 @@ local function currentSkin()
     return s[math.max(1, math.min(#s, ui.skinIndex))]
 end
 
+-- Art The Clown is a runtime custom model owned by custom_playable_character.
+-- The character creator only stores the sentinel; previews use a neutral template
+-- and are flagged with element data so that resource applies the real model.
+local function previewModel(skin)
+    return skin == ART_CLOWN_SKIN and 7 or skin
+end
+
+local function markPreviewPed(ped, skin)
+    if isElement(ped) then
+        setElementData(ped, "artclown.preview", skin == ART_CLOWN_SKIN or nil)
+    end
+end
+
+local function setPreviewPedSkin(ped, skin)
+    if not isElement(ped) then return end
+    setElementModel(ped, previewModel(skin))
+    markPreviewPed(ped, skin)
+end
+
 local function alphaIn()
     return smooth((now() - ui.t0) / 700) * 255
 end
@@ -503,7 +528,8 @@ local function buildPreview()
     if tonumber(gz) and gz > -50 and gz < 100 then groundZ = gz end
     studioBaseZ = groundZ
     local z = groundZ + PREVIEW_Z_LIFT
-    previewPed = createPed(currentSkin(), STUDIO.x, STUDIO.y, z, 0)
+    previewPed = createPed(previewModel(currentSkin()), STUDIO.x, STUDIO.y, z, 0)
+    markPreviewPed(previewPed, currentSkin())
     if previewPed then
         setElementInterior(previewPed, STUDIO.interior)
         setElementDimension(previewPed, STUDIO.dimension)
@@ -536,7 +562,8 @@ local function buildLineup()
     if n == 0 then return end
     for i, c in ipairs(ui.chars) do
         local ox = (i - (n + 1) / 2) * LINEUP.spacing
-        local ped = createPed(tonumber(c.skin) or 0, LINEUP.x + ox, LINEUP.y, LINEUP.z, 0)
+        local ped = createPed(previewModel(tonumber(c.skin) or 0), LINEUP.x + ox, LINEUP.y, LINEUP.z, 0)
+        markPreviewPed(ped, tonumber(c.skin) or 0)
         if ped then
             setElementInterior(ped, LINEUP.interior)
             setElementDimension(ped, LINEUP.dimension)
@@ -567,7 +594,8 @@ local function buildSelectedPreview()
     if tonumber(gz) and gz > -50 and gz < 100 then groundZ = gz end
     studioBaseZ = groundZ
     local z = groundZ + PREVIEW_Z_LIFT
-    previewPed = createPed(tonumber(c.skin) or 0, STUDIO.x + 1.45, STUDIO.y, z, 0)
+    previewPed = createPed(previewModel(tonumber(c.skin) or 0), STUDIO.x + 1.45, STUDIO.y, z, 0)
+    markPreviewPed(previewPed, tonumber(c.skin) or 0)
     if previewPed then
         setElementInterior(previewPed, CREATOR_INT)
         setElementDimension(previewPed, CREATOR_DIM)
@@ -1303,6 +1331,12 @@ local function draw()
         drawLoading(a)
     end)
     if not ok then
+        -- 2026-11-24: mirror the hidden client error to the server log so a
+        -- black character screen can be diagnosed without seeing the monitor.
+        if not ui._lastDrawErr or now() - ui._lastDrawErr > 5000 then
+            ui._lastDrawErr = now()
+            logToServer("draw error: " .. tostring(err))
+        end
         outputDebugString("[ng-characters][client] draw error: " .. tostring(err), 1)
     end
 end
@@ -1462,7 +1496,7 @@ local function buildNativeMenu()
         local g = tostring(value) == "Female" and 1 or 0
         if g ~= ui.gender then
             ui.gender, ui.skinIndex = g, 1
-            if isElement(previewPed) then setElementModel(previewPed, currentSkin()) end
+            if isElement(previewPed) then setPreviewPedSkin(previewPed, currentSkin()) end
             buildNativeMenu()
         end
     end)
@@ -1476,7 +1510,7 @@ local function buildNativeMenu()
         for i, name in ipairs(choices) do
             if name == tostring(value) then
                 ui.skinIndex = i
-                if isElement(previewPed) then setElementModel(previewPed, currentSkin()) end
+                if isElement(previewPed) then setPreviewPedSkin(previewPed, currentSkin()) end
                 break
             end
         end
@@ -1708,16 +1742,16 @@ addEventHandler("onClientClick", root, function(button, state, cx, cy)
                 local g = h.id == "female" and 1 or 0
                 if g ~= ui.gender then
                     ui.gender, ui.skinIndex = g, 1
-                    if isElement(previewPed) then setElementModel(previewPed, currentSkin()) end
+                    if isElement(previewPed) then setPreviewPedSkin(previewPed, currentSkin()) end
                 end
             elseif h.id == "skinPrev" then
                 ui.skinIndex = ui.skinIndex - 1
                 if ui.skinIndex < 1 then ui.skinIndex = #skins() end
-                if isElement(previewPed) then setElementModel(previewPed, currentSkin()) end
+                if isElement(previewPed) then setPreviewPedSkin(previewPed, currentSkin()) end
             elseif h.id == "skinNext" then
                 ui.skinIndex = ui.skinIndex + 1
                 if ui.skinIndex > #skins() then ui.skinIndex = 1 end
-                if isElement(previewPed) then setElementModel(previewPed, currentSkin()) end
+                if isElement(previewPed) then setPreviewPedSkin(previewPed, currentSkin()) end
             elseif h.id == "createGo" then
                 tryCreate()
             elseif h.id == "back" then
@@ -1849,13 +1883,21 @@ addEventHandler("ngc:cityPreparing", root, function()
     logToServer("cityPreparing: waiting for the city sync (loading bar started)")
 end)
 
+addEvent("ngc:logoutOk", true)
+addEventHandler("ngc:logoutOk", root, function()
+    logToServer("logoutOk: closing character UI for login handoff")
+    closeAll()
+end)
+
 addEvent("ngc:charSpawned", true)
 addEventHandler("ngc:charSpawned", root, function()
     closeAll()
     ui.loading = 0
     setCameraTarget(localPlayer, localPlayer)
     fadeCamera(true, 1.0)
-    RP:notify("Character loaded. Press F1 for help.", 74, 163, 255)
+    -- RP is only a server-side export here; calling it client-side threw
+    -- "attempt to index global 'RP' (a nil value)" and aborted this handler.
+    outputChatBox("Character loaded. Press F1 for help.", 74, 163, 255)
 end)
 
 addEvent("ngc:status", true)
@@ -1869,7 +1911,7 @@ addEventHandler("ngc:status", root, function(text, ok)
             pcall(function() addNativeEx("setNativeMenuVisible", selectorUI.menu, true) end)
         end
     end
-    RP:notify(text, ok and 130 or 240, ok and 230 or 90, ok and 150 or 90)
+    outputChatBox(tostring(text), ok and 130 or 240, ok and 230 or 90, ok and 150 or 90)
 end)
 
 -- restart-safe: when this resource (re)starts, ask the server to re-send the
