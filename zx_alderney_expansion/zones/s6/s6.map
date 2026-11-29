@@ -1,0 +1,105 @@
+<map>
+    <info name="ZX Alderney Expansion S6" author="zx_alderney_expansion" version="1.0.0"></info>
+    <building id="zxal_ground_s6" posX="-750" posY="-2500" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="6"></building>
+    <building id="zxal_road_24" posX="-642.857" posY="-2001.429" posZ="24" rotX="0" rotY="0" rotZ="-161.5651" uniqueID="138"></building>
+    <building id="zxal_road_24" posX="-628.571" posY="-2044.286" posZ="24" rotX="0" rotY="0" rotZ="-161.5651" uniqueID="139"></building>
+    <building id="zxal_road_24" posX="-614.286" posY="-2087.143" posZ="24" rotX="0" rotY="0" rotZ="-161.5651" uniqueID="140"></building>
+    <building id="zxal_road_24" posX="-600" posY="-2130" posZ="24" rotX="0" rotY="0" rotZ="-161.5651" uniqueID="141"></building>
+    <building id="zxal_road_24" posX="-585.714" posY="-2172.857" posZ="24" rotX="0" rotY="0" rotZ="-161.5651" uniqueID="142"></building>
+    <building id="zxal_road_24" posX="-571.429" posY="-2215.714" posZ="24" rotX="0" rotY="0" rotZ="-161.5651" uniqueID="143"></building>
+    <building id="zxal_road_24" posX="-557.143" posY="-2258.571" posZ="24" rotX="0" rotY="0" rotZ="-161.5651" uniqueID="144"></building>
+    <building id="zxal_road_24" posX="-553.846" posY="-2303.846" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="145"></building>
+    <building id="zxal_road_24" posX="-561.538" posY="-2351.538" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="146"></building>
+    <building id="zxal_road_24" posX="-569.231" posY="-2399.231" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="147"></building>
+    <building id="zxal_road_24" posX="-576.923" posY="-2446.923" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="148"></building>
+    <building id="zxal_road_24" posX="-584.615" posY="-2494.615" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="149"></building>
+    <building id="zxal_road_24" posX="-592.308" posY="-2542.308" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="150"></building>
+    <building id="zxal_road_24" posX="-600" posY="-2590" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="151"></building>
+    <building id="zxal_road_24" posX="-607.692" posY="-2637.692" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="152"></building>
+    <building id="zxal_road_24" posX="-615.385" posY="-2685.385" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="153"></building>
+    <building id="zxal_road_24" posX="-623.077" posY="-2733.077" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="154"></building>
+    <building id="zxal_road_24" posX="-630.769" posY="-2780.769" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="155"></building>
+    <building id="zxal_road_24" posX="-638.462" posY="-2828.462" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="156"></building>
+    <building id="zxal_road_24" posX="-646.154" posY="-2876.154" posZ="24" rotX="0" rotY="0" rotZ="170.8377" uniqueID="157"></building>
+    <building id="zxal_road_26" posX="-1022.5" posY="-2468.5" posZ="24" rotX="0" rotY="0" rotZ="-129.6442" uniqueID="258"></building>
+    <building id="zxal_road_26" posX="-987.5" posY="-2497.5" posZ="24" rotX="0" rotY="0" rotZ="-129.6442" uniqueID="259"></building>
+    <building id="zxal_road_26" posX="-952.5" posY="-2526.5" posZ="24" rotX="0" rotY="0" rotZ="-129.6442" uniqueID="260"></building>
+    <building id="zxal_road_26" posX="-917.5" posY="-2555.5" posZ="24" rotX="0" rotY="0" rotZ="-129.6442" uniqueID="261"></building>
+    <building id="zxal_road_26" posX="-887.5" posY="-2590.625" posZ="24" rotX="0" rotY="0" rotZ="-148.7816" uniqueID="262"></building>
+    <building id="zxal_road_26" posX="-862.5" posY="-2631.875" posZ="24" rotX="0" rotY="0" rotZ="-148.7816" uniqueID="263"></building>
+    <building id="zxal_road_26" posX="-837.5" posY="-2673.125" posZ="24" rotX="0" rotY="0" rotZ="-148.7816" uniqueID="264"></building>
+    <building id="zxal_road_26" posX="-812.5" posY="-2714.375" posZ="24" rotX="0" rotY="0" rotZ="-148.7816" uniqueID="265"></building>
+    <building id="zxal_road_26" posX="-787.5" posY="-2755.625" posZ="24" rotX="0" rotY="0" rotZ="-148.7816" uniqueID="266"></building>
+    <building id="zxal_road_26" posX="-762.5" posY="-2796.875" posZ="24" rotX="0" rotY="0" rotZ="-148.7816" uniqueID="267"></building>
+    <building id="zxal_road_26" posX="-737.5" posY="-2838.125" posZ="24" rotX="0" rotY="0" rotZ="-148.7816" uniqueID="268"></building>
+    <building id="zxal_road_26" posX="-712.5" posY="-2879.375" posZ="24" rotX="0" rotY="0" rotZ="-148.7816" uniqueID="269"></building>
+    <building id="zxal_warehouse" posX="-993.534" posY="-2253.389" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="544"></building>
+    <building id="zxal_tank" posX="-994.718" posY="-2161.011" posZ="24" rotX="0" rotY="0" rotZ="270" uniqueID="545"></building>
+    <building id="zxal_tank" posX="-997.982" posY="-2062.035" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="546"></building>
+    <building id="zxal_tank" posX="-901.368" posY="-2253.079" posZ="24" rotX="0" rotY="0" rotZ="270" uniqueID="549"></building>
+    <building id="zxal_warehouse" posX="-899.268" posY="-2167.465" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="550"></building>
+    <building id="zxal_warehouse" posX="-906.581" posY="-2072.432" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="551"></building>
+    <building id="zxal_tank" posX="-809.047" posY="-2241.139" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="554"></building>
+    <building id="zxal_midrise" posX="-807.704" posY="-2153.776" posZ="24" rotX="0" rotY="0" rotZ="270" uniqueID="555"></building>
+    <building id="zxal_tank" posX="-805.829" posY="-2074.533" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="556"></building>
+    <building id="zxal_tank" posX="-724.463" posY="-2241.964" posZ="24" rotX="0" rotY="0" rotZ="270" uniqueID="557"></building>
+    <building id="zxal_tank" posX="-722.442" posY="-2167.515" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="558"></building>
+    <building id="zxal_warehouse" posX="-712.747" posY="-2075.52" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="559"></building>
+    <building id="zxal_warehouse" posX="-636.498" posY="-2242.727" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="561"></building>
+    <building id="zxal_tank" posX="-627.577" posY="-2168.542" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="562"></building>
+    <building id="zxal_lod_box" lodParent="562" posX="-627.577" posY="-2168.542" posZ="44" rotX="0" rotY="0" rotZ="180" uniqueID="563"></building>
+    <building id="zxal_office" posX="-997.545" posY="-2432.12" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="566"></building>
+    <building id="zxal_midrise" posX="-992.702" posY="-2345.381" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="567"></building>
+    <building id="zxal_office" posX="-893.064" posY="-2524.086" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="568"></building>
+    <building id="zxal_lod_box" lodParent="568" posX="-893.064" posY="-2524.086" posZ="44" rotX="0" rotY="0" rotZ="180" uniqueID="569"></building>
+    <building id="zxal_midrise" posX="-896.405" posY="-2437.154" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="570"></building>
+    <building id="zxal_midrise" posX="-894.056" posY="-2334.443" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="571"></building>
+    <building id="zxal_midrise" posX="-804.902" posY="-2526.676" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="572"></building>
+    <building id="zxal_office" posX="-807.807" posY="-2424.886" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="573"></building>
+    <building id="zxal_lod_box" lodParent="573" posX="-807.807" posY="-2424.886" posZ="44" rotX="0" rotY="0" rotZ="90" uniqueID="574"></building>
+    <building id="zxal_midrise" posX="-804.246" posY="-2340.874" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="575"></building>
+    <building id="zxal_office" posX="-712.991" posY="-2514.408" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="576"></building>
+    <building id="zxal_lod_box" lodParent="576" posX="-712.991" posY="-2514.408" posZ="44" rotX="0" rotY="0" rotZ="180" uniqueID="577"></building>
+    <building id="zxal_office" posX="-711.469" posY="-2427.219" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="578"></building>
+    <building id="zxal_lod_box" lodParent="578" posX="-711.469" posY="-2427.219" posZ="44" rotX="0" rotY="0" rotZ="180" uniqueID="579"></building>
+    <building id="zxal_rowhouse" posX="-721.083" posY="-2338.471" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="580"></building>
+    <building id="zxal_rowhouse" posX="-621.424" posY="-2522.889" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="581"></building>
+    <building id="zxal_rowhouse" posX="-638.058" posY="-2432.743" posZ="24" rotX="0" rotY="0" rotZ="270" uniqueID="582"></building>
+    <building id="zxal_rowhouse" posX="-624.608" posY="-2345.685" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="583"></building>
+    <building id="zxal_midrise" posX="-532.756" posY="-2517.387" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="584"></building>
+    <building id="zxal_lod_box" lodParent="584" posX="-532.756" posY="-2517.387" posZ="44" rotX="0" rotY="0" rotZ="90" uniqueID="585"></building>
+    <building id="zxal_crane" posX="-991.298" posY="-2876.89" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="629"></building>
+    <building id="zxal_container" posX="-984.935" posY="-2781.629" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="630"></building>
+    <building id="zxal_lod_box" lodParent="630" posX="-984.935" posY="-2781.629" posZ="44" rotX="0" rotY="0" rotZ="90" uniqueID="631"></building>
+    <building id="zxal_warehouse" posX="-992.534" posY="-2696.17" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="632"></building>
+    <building id="zxal_container" posX="-987.197" posY="-2615.898" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="633"></building>
+    <building id="zxal_crane" posX="-900.346" posY="-2875.641" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="634"></building>
+    <building id="zxal_crane" posX="-908.942" posY="-2782.551" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="635"></building>
+    <building id="zxal_lod_box" lodParent="635" posX="-908.942" posY="-2782.551" posZ="44" rotX="0" rotY="0" rotZ="90" uniqueID="636"></building>
+    <building id="zxal_container" posX="-896.445" posY="-2691.433" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="637"></building>
+    <building id="zxal_container" posX="-811.808" posY="-2881.857" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="638"></building>
+    <building id="zxal_container" posX="-804.671" posY="-2798.243" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="639"></building>
+    <building id="zxal_container" posX="-818.07" posY="-2607.135" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="640"></building>
+    <building id="zxal_lod_box" lodParent="640" posX="-818.07" posY="-2607.135" posZ="44" rotX="0" rotY="0" rotZ="0" uniqueID="641"></building>
+    <building id="zxal_crane" posX="-711.802" posY="-2787.666" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="642"></building>
+    <building id="zxal_lod_box" lodParent="642" posX="-711.802" posY="-2787.666" posZ="44" rotX="0" rotY="0" rotZ="90" uniqueID="643"></building>
+    <building id="zxal_warehouse" posX="-727.381" posY="-2692.443" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="644"></building>
+    <building id="zxal_crane" posX="-726.869" posY="-2614.598" posZ="24" rotX="0" rotY="0" rotZ="90" uniqueID="645"></building>
+    <building id="zxal_crane" posX="-538.481" posY="-2618.092" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="646"></building>
+    <building id="zxal_tank" posX="-780" posY="-2100" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="665"></building>
+    <building id="zxal_tank" posX="-700" posY="-2160" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="666"></building>
+    <building id="zxal_office" posX="-800" posY="-2450" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="667"></building>
+    <building id="zxal_lod_box" lodParent="667" posX="-800" posY="-2450" posZ="44" rotX="0" rotY="0" rotZ="0" uniqueID="668"></building>
+    <building id="zxal_crane" posX="-900" posY="-2800" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="675"></building>
+    <building id="zxal_crane" posX="-750" posY="-2870" posZ="24" rotX="0" rotY="0" rotZ="180" uniqueID="676"></building>
+    <building id="zxal_container" posX="-1000" posY="-2850" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="678"></building>
+    <building id="zxal_streetlight" posX="-601.667" posY="-2065" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="720"></building>
+    <building id="zxal_streetlight" posX="-568.333" posY="-2165" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="721"></building>
+    <building id="zxal_streetlight" posX="-555" posY="-2389" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="722"></building>
+    <building id="zxal_streetlight" posX="-575" posY="-2513" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="723"></building>
+    <building id="zxal_streetlight" posX="-595" posY="-2637" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="724"></building>
+    <building id="zxal_streetlight" posX="-615" posY="-2761" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="725"></building>
+    <building id="zxal_streetlight" posX="-971.5" posY="-2481.5" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="758"></building>
+    <building id="zxal_streetlight" posX="-817.333" posY="-2664" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="759"></building>
+    <building id="zxal_streetlight" posX="-750.667" posY="-2774" posZ="24" rotX="0" rotY="0" rotZ="0" uniqueID="760"></building>
+</map>
