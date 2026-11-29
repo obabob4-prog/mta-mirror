@@ -1,0 +1,7 @@
+<meta>
+    <info author="ZXAL" name="ZXAL Photoreal Roads" version="1.0" type="script"
+          description="Applies the existing LC 4K asphalt shader to ZXAL's own zxal_asphalt / zxal_pavement world textures. No map, TXD, IMG or coordinate changes." />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+    <file src="hd_roads_world.fx" type="client" cache="false" />
+</meta>
