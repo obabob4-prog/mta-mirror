@@ -12,6 +12,9 @@
 local overlayActive = false
 local overlayEnd = 0
 local streamedCount = 0
+-- 2026-11-25 root fix: a repeated ngc:charSpawned event must NEVER restart
+-- the opaque full-screen overlay after the character is already in the world.
+local spawnSeen = false
 local TARGET = 100            -- stream-ins counted as "area ready" (LC)
 local MAX_MS = 12000          -- hard cap, spawn phase (LC)
 local PREPARE_MS = 15000      -- hard cap, city-preparing phase (LC)
@@ -20,6 +23,17 @@ local PREPARE_MS = 15000      -- hard cap, city-preparing phase (LC)
                               -- spawn LOOK frozen behind a black overlay)
 
 local sw, sh = guiGetScreenSize()
+
+-- 2026-11-25: the login UI owns the screen. Once the server has opened it,
+-- no loading phase may cover it again (that dark full-screen image looked
+-- exactly like a frozen black screen on this machine).
+local function loginOwnsScreen()
+    local ok, value = pcall(function()
+        if getElementData(localPlayer, "zx:protected") == true then return true end
+        return getElementData(localPlayer, "ngl:open") == true
+    end)
+    return ok and value == true
+end
 
 -- Custom loading artwork supplied by the player, drawn aspect-cover behind
 -- the title / progress bar. The source image is 16:9 (1672x941), so it fills
@@ -67,6 +81,7 @@ addEventHandler("onClientElementStreamIn", root, function()
 end)
 
 addEventHandler("onClientRender", root, function()
+	if loginOwnsScreen() then overlayActive = false; return end
 	if not overlayActive then return end
 	if getTickCount() >= overlayEnd then
 		endOverlay()
@@ -95,13 +110,22 @@ end)
 -- phase 1: the city is syncing / the spawn area is being pre-loaded
 addEvent("ngc:cityPreparing", true)
 addEventHandler("ngc:cityPreparing", root, function()
+	if spawnSeen or loginOwnsScreen() then overlayActive = false; return end
 	streamedCount = 0
 	overlayEnd = getTickCount() + PREPARE_MS
 	overlayActive = true
 end)
 
--- phase 2: the character spawned - switch to the streaming progress bar
+-- phase 2: the character spawned - switch to the streaming progress bar once.
 addEventHandler("ngc:charSpawned", root, function()
+	local firstSpawn = not spawnSeen
+	spawnSeen = true
+	if loginOwnsScreen() then overlayActive = false; return end
+	if not firstSpawn then
+		-- Duplicate events used to restart a black full-screen overlay forever.
+		overlayActive = false
+		return
+	end
 	if overlayActive then
 		-- keep the preparing overlay but refresh its window for streaming
 		streamedCount = 0
@@ -117,6 +141,15 @@ end, false)
 -- it can never paint over the character list / empty-state message.
 addEvent("ngc:showCharList", true)
 addEventHandler("ngc:showCharList", root, function()
+	overlayActive = false
+end)
+
+-- 2026-11-24 black-screen fix: the login UI owns the screen from the moment
+-- the server opens it. A stale city-preparing overlay must never sit on top
+-- of it (its dark full-screen image looked like a frozen black screen).
+addEvent("ngl:open", true)
+addEventHandler("ngl:open", root, function()
+	spawnSeen = false
 	overlayActive = false
 end)
 
