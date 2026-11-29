@@ -1,0 +1,6 @@
+<meta>
+    <info author="ZXAL isolated test" name="ZX Alderney Live Test" version="1.0" type="script" description="Independent live entry, safe spawn, diagnostics and fade reset for the isolated Alderney test." />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+    <export function="captureNow" type="server" />
+</meta>
