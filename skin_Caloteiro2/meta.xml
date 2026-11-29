@@ -1,0 +1,9 @@
+<meta>
+<script src = 'visual/config.lua' type = 'shared' cache = 'false' />
+<script src = 'visual/server.lua' type = 'server' cache = 'false' />
+<script src = 'visual/client.luac' type = 'client' cache = 'false' />
+
+<file src = 'assets/models/ByVn.dff_lock' />
+<file src = 'assets/models/ByVn.txd_lock' />
+
+</meta>
