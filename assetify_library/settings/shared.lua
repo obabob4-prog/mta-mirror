@@ -23,10 +23,10 @@ settings = {
 
     library = {
         autoUpdate = false,
-        -- 2026-11-22: public Cloudflare tunnel to the local Assetify webserver (port 33022).
-        -- Without this the remote client fetches http://localhost:33022 = its OWN PC,
-        -- so scene packs (LPW_Bolge_1/2) fail and half the city is missing.
-        webserverURL = "https://extraction-affect-jan-turbo.trycloudflare.com"
+        -- 2026-11-26: the public quick tunnel expired ("Unauthorized: Tunnel not found").
+        -- LC disables Assetify scene packs, so the server only needs the local
+        -- Assetify webserver; false falls back to http://localhost:33022.
+        webserverURL = "https://section-balance-originally-carl.trycloudflare.com"
     },
 
     discord = {
