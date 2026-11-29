@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<meta>
+     <info author="ByMUCILON" type="misc" name="ByMUCILON" description="ByMUCILON" />
+     <script src="script.lua" type="client" />
+     <file src="ByMUCILON.txd" />
+     <file src="ByMUCILON.dff" />
+</meta>
