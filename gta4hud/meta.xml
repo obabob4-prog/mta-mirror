@@ -1,5 +1,5 @@
 <meta>
-	<info author="gta4gg" name="gta4hud" description="GTA V style HUD + Liberty City minimap" version="1.1.1" type="script" />
+	<info author="gta4gg" name="gta4hud" description="GTA V style HUD + square Liberty City radar" version="1.2.0" type="script" />
 
 	<script src="config.lua" type="client" cache="false" />
 	<script src="util.lua" type="client" cache="false" />
