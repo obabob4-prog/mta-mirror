@@ -1,0 +1,14 @@
+<zoneDefinitions>
+    <definition col="zxal_container" flags="" id="zxal_container" lodDistance="700" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_crane" flags="" id="zxal_crane" lodDistance="700" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_ground_s6" flags="is_road" id="zxal_ground_s6" lodDistance="1200" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_lod_box" flags="" id="zxal_lod_box" lodDistance="2000" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_midrise" flags="" id="zxal_midrise" lodDistance="700" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_office" flags="" id="zxal_office" lodDistance="700" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_road_24" flags="is_road" id="zxal_road_24" lodDistance="1200" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_road_26" flags="is_road" id="zxal_road_26" lodDistance="1200" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_rowhouse" flags="" id="zxal_rowhouse" lodDistance="700" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_streetlight" flags="" id="zxal_streetlight" lodDistance="700" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_tank" flags="" id="zxal_tank" lodDistance="700" txd="zxal_city" zone="zxal_s6"></definition>
+    <definition col="zxal_warehouse" flags="" id="zxal_warehouse" lodDistance="700" txd="zxal_city" zone="zxal_s6"></definition>
+</zoneDefinitions>
