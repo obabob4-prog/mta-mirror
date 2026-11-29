@@ -1,0 +1,16 @@
+<meta>
+    <info author="OpenCode" name="sss_skins" description="SSS ped skins loaded as custom models (no stock skin replacement)" version="1.0" type="script" />
+
+    <script src="c_skins.lua" type="client" cache="false" />
+
+    <file src="models/mucilon.dff" />
+    <file src="models/mucilon.txd" />
+    <file src="models/clown_f.dff" />
+    <file src="models/clown_f.txd" />
+    <file src="models/clown_m.dff" />
+    <file src="models/clown_m.txd" />
+    <file src="models/remista.dff" />
+    <file src="models/remista.txd" />
+    <file src="models/rupra.dff" />
+    <file src="models/rupra.txd" />
+</meta>
