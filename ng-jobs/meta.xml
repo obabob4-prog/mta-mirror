@@ -5,4 +5,5 @@
     <script src="s_jobs.lua" type="server" cache="false"/>
     <script src="c_jobs.lua" type="client" cache="false"/>
     <export function="setJob" http="false"/>
+    <export function="startWorkEx" http="false"/>
 </meta>
