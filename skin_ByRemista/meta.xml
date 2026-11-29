@@ -1,0 +1,11 @@
+<meta> 
+
+     <info description="Skin PEVEPAS" author="Remista"  />
+
+     <script type="client" src="script.lua"  /> 
+
+     <file src="ByRemista.txd"  />
+
+     <file src="ByRemista.dff"  />
+
+</meta>     
