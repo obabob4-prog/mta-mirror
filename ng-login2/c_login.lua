@@ -117,28 +117,56 @@ end
 -- ============================== sprites (built once) ==============================
 local circleTex, blobTex = nil, nil
 
+-- 2026-11-24 black-screen fix: an error while painting an off-screen render
+-- target used to leave that target active, so EVERY later DX draw (login UI,
+-- NativeUI character list) went to a hidden surface and the player saw black.
+-- This wrapper always hands the screen back, even on failure.
+local uiErrorLast = 0
+local function reportUIError(where, err)
+    local t = getTickCount()
+    if t - uiErrorLast < 3000 then return end
+    uiErrorLast = t
+    triggerServerEvent("ngl:clientLog", localPlayer,
+        "UI ERROR [" .. tostring(where) .. "] " .. tostring(err), true)
+end
+
+local function withTarget(rt, clear, fn)
+    local ok, err = pcall(function()
+        dxSetRenderTarget(rt, clear)
+        fn()
+    end)
+    pcall(dxSetRenderTarget)
+    if not ok then return false, err end
+    return true
+end
+
 local function buildSprites()
     if circleTex then return end
-    local ok = pcall(function()
-        local size = 64
-        local rt = dxCreateRenderTarget(size, size, true)
-        if not rt then return end
-        dxSetRenderTarget(rt, true)
-        local r = size / 2 - 1
-        for y = 0, size - 1 do
-            local dy = y - size / 2 + 0.5
-            local half = math.sqrt(math.max(r * r - dy * dy, 0))
-            if half > 0.5 then
-                dxDrawRectangle(size / 2 - half, y, half * 2, 1, tocolor(255, 255, 255, 255))
+    local size = 64
+    local rt = dxCreateRenderTarget(size, size, true)
+    if rt then
+        local ok, err = withTarget(rt, true, function()
+            local r = size / 2 - 1
+            for y = 0, size - 1 do
+                local dy = y - size / 2 + 0.5
+                local half = math.sqrt(math.max(r * r - dy * dy, 0))
+                if half > 0.5 then
+                    dxDrawRectangle(size / 2 - half, y, half * 2, 1, tocolor(255, 255, 255, 255))
+                end
             end
+        end)
+        if ok then
+            circleTex = rt
+        else
+            reportUIError("buildSprites.circle", err)
+            destroyElement(rt)
         end
-        dxSetRenderTarget()
-        circleTex = rt
+    end
 
-        local bs = 128
-        local brt = dxCreateRenderTarget(bs, bs, true)
-        if brt then
-            dxSetRenderTarget(brt, true)
+    local bs = 128
+    local brt = dxCreateRenderTarget(bs, bs, true)
+    if brt and circleTex then
+        local ok, err = withTarget(brt, true, function()
             local layers = {
                 { 1.00, 20 }, { 0.84, 30 }, { 0.68, 40 },
                 { 0.52, 55 }, { 0.36, 75 }, { 0.20, 110 }, { 0.08, 160 },
@@ -147,11 +175,14 @@ local function buildSprites()
                 local s = bs * L[1]
                 dxDrawImage((bs - s) / 2, (bs - s) / 2, s, s, circleTex, 0, 0, 0, tocolor(255, 255, 255, L[2]))
             end
-            dxSetRenderTarget()
+        end)
+        if ok then
             blobTex = brt
+        else
+            reportUIError("buildSprites.blob", err)
+            destroyElement(brt)
         end
-    end)
-    if not ok then circleTex, blobTex = nil, nil end
+    end
 end
 
 local function drawBlob(x, y, r, col, a)
@@ -261,36 +292,40 @@ end
 -- target and blitted per frame; recomposed only when the entrance alpha
 -- moves or the hue changes.
 local function composeBG(alpha)
-    dxSetRenderTarget(bgRT, true)
-    dxDrawRectangle(0, 0, scrW, scrH, tocolor(4, 6, 12, 255))
-    if bannerTex then
-        local ax, ay, aw, ah = artCover()
-        dxDrawImage(ax, ay, aw, ah, bannerTex, 0, 0, 0, tocolor(255, 255, 255, math.floor(alpha)))
-        -- hue tint over EVERYTHING ...
-        dxDrawRectangle(0, 0, scrW, scrH, tocolor(ui.tintC[1], ui.tintC[2], ui.tintC[3], math.floor(alpha * 0.22)))
-        -- ... then restore the characters to their original colors
-        restoreZones(alpha)
-    end
-    -- tinted dark vignette (over everything, like the approved web look)
-    local dc = ui.darkC
-    dxDrawRectangle(0, 0, scrW, scrH * 0.10, tocolor(dc[1], dc[2], dc[3], math.floor(alpha * 0.30)))
-    dxDrawRectangle(0, scrH * 0.86, scrW, scrH * 0.14, tocolor(dc[1], dc[2], dc[3], math.floor(alpha * 0.55)))
-    dxDrawRectangle(0, scrH * 0.94, scrW, scrH * 0.06, tocolor(dc[1], dc[2], dc[3], math.floor(alpha * 0.75)))
-    dxSetRenderTarget()
-end
-
--- returns false when no RT could be created (caller falls back to direct draws)
-local function ensureBG(alpha)
-    if not bgRT then
-        bgRT = dxCreateRenderTarget(scrW, scrH, false)
-        if not bgRT then return false end
+    local ok, err = withTarget(bgRT, true, function()
+        dxDrawRectangle(0, 0, scrW, scrH, tocolor(4, 6, 12, 255))
+        if bannerTex then
+            local ax, ay, aw, ah = artCover()
+            dxDrawImage(ax, ay, aw, ah, bannerTex, 0, 0, 0, tocolor(255, 255, 255, math.floor(alpha)))
+            -- hue tint over EVERYTHING ...
+            dxDrawRectangle(0, 0, scrW, scrH, tocolor(ui.tintC[1], ui.tintC[2], ui.tintC[3], math.floor(alpha * 0.22)))
+            -- ... then restore the characters to their original colors
+            restoreZones(alpha)
+        end
+        -- tinted dark vignette (over everything, like the approved web look)
+        local dc = ui.darkC
+        dxDrawRectangle(0, 0, scrW, scrH * 0.10, tocolor(dc[1], dc[2], dc[3], math.floor(alpha * 0.30)))
+        dxDrawRectangle(0, scrH * 0.86, scrW, scrH * 0.14, tocolor(dc[1], dc[2], dc[3], math.floor(alpha * 0.55)))
+        dxDrawRectangle(0, scrH * 0.94, scrW, scrH * 0.06, tocolor(dc[1], dc[2], dc[3], math.floor(alpha * 0.75)))
+    end)
+    if not ok then
+        -- Drop the broken target and use direct-to-screen fallback draws.
+        if bgRT and isElement(bgRT) then destroyElement(bgRT) end
+        bgRT = nil
         bgDirty, bgAlpha = true, -1
-    end
-    if bgDirty or math.abs(alpha - bgAlpha) > 8 then
-        composeBG(alpha)
-        bgDirty, bgAlpha = false, alpha
+        reportUIError("composeBG", err)
+        return false
     end
     return true
+end
+
+-- 2026-11-25 root fix: this machine's black login screen was caused by the
+-- cached render target. Paint DIRECTLY to the screen forever. The old RT path
+-- was removed entirely because Lua 5.1 rejects statements after `return`,
+-- which made this whole client script fail to compile and left every ngl:*
+-- client event unregistered.
+local function ensureBG(alpha)
+    return false
 end
 
 -- ============================== layout ==============================
@@ -860,8 +895,9 @@ function renderUI()
 
     -- ===== background: cached full-screen backdrop (one blit) =====
     if not ensureBG(alpha) then
-        -- fallback: direct draws when the render target is unavailable
-        dxDrawRectangle(0, 0, scrW, scrH, tocolor(4, 6, 12, 255))
+        -- direct-to-screen path (now permanent): brighter than the old
+        -- near-black 4,6,12 so the login screen can never look "off".
+        dxDrawRectangle(0, 0, scrW, scrH, tocolor(18, 24, 38, 255))
         if bannerTex then
             local ax, ay, aw, ah = artCover()
             dxDrawImage(ax, ay, aw, ah, bannerTex, 0, 0, 0, tocolor(255, 255, 255, math.floor(alpha)))
@@ -1145,11 +1181,17 @@ local function draw()
         ui.fps = fpsFrames
         fpsFrames, fpsT0 = 0, nowMs
     end
+    -- Belt and braces: even if another resource left a render target active,
+    -- force drawing back to the visible screen before and after our UI pass.
+    pcall(dxSetRenderTarget)
     local ok, err = pcall(renderUI)
+    pcall(dxSetRenderTarget)
     if not ok then
-        dxDrawRectangle(0, 0, scrW, scrH, tocolor(0, 0, 0, 235))
-        dxDrawText("UI ERROR: " .. tostring(err), 12, 12, scrW - 12, scrH - 12,
-            tocolor(255, 80, 80, 255), 1.2, "default-bold", "left", "top", true, false)
+        reportUIError("renderUI", err)
+        bgRT, bgDirty, bgAlpha = nil, true, -1
+        dxDrawRectangle(0, 0, scrW, scrH, tocolor(12, 14, 22, 255))
+        dxDrawText("LOGIN UI RECOVERING - " .. tostring(err), 12, 12, scrW - 12, scrH - 12,
+            tocolor(255, 190, 90, 255), 1.2, "default-bold", "left", "top", true, false)
     end
 end
 
@@ -1179,10 +1221,32 @@ local function doOpen()
     showCursor(true)
     guiSetInputMode("no_binds")
     logToServer("ng-login2 v5 LUXURY GOLD open (mode login) - unified LC identity")
+    logToServer(("assets: banner=%s img=%dx%d bgRT=%s circle=%s blob=%s"):format(
+        tostring(type(bannerTex)), tostring(imgW), tostring(imgH),
+        tostring(bgRT and isElement(bgRT)), tostring(circleTex and isElement(circleTex)),
+        tostring(blobTex and isElement(blobTex))))
 end
 
 addEvent("ngl:open", true)
 addEventHandler("ngl:open", root, doOpen)
+
+-- 2026-11-24 black-screen fix: ng-characters sends "ngl:reopen" after logout.
+-- v5 never handled it, so a logged-out player was left with NO UI at all.
+addEvent("ngl:reopen", true)
+addEventHandler("ngl:reopen", root, function()
+    logToServer("reopen: logout handoff received")
+    doOpen()
+end)
+
+-- Live recovery channel: lets the server force the client back to the visible
+-- screen if any other DX resource ever leaves an off-screen target active.
+addEvent("ngl:recoverRender", true)
+addEventHandler("ngl:recoverRender", root, function()
+    pcall(dxSetRenderTarget)
+    if bgRT and isElement(bgRT) then destroyElement(bgRT) end
+    bgRT, bgDirty, bgAlpha = nil, true, -1
+    logToServer("render recovery: screen target restored")
+end)
 
 addEvent("ngl:skipLogin", true)
 addEventHandler("ngl:skipLogin", root, function()
