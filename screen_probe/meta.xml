@@ -1,0 +1,5 @@
+<meta>
+    <info name="screen_probe" description="Temporary live screen/fade diagnostic" version="1.0" type="script"/>
+    <script src="server.lua" type="server"/>
+    <script src="client.lua" type="client"/>
+</meta>
