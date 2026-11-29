@@ -15,7 +15,7 @@ HUDCFG = {
     designWidth   = 1920,
     designHeight  = 1080,
 
-    style         = "classic",
+    style         = "glass",
 
     -- global
     marginTop     = 26,
@@ -48,7 +48,7 @@ HUDCFG = {
     },
 
     minimap = {
-        shape         = "circle", -- "circle" (GTA IV) | "square" (GTA V)
+        shape         = "square", -- "circle" (GTA IV) | "square" (GTA V)
         size          = 216,      -- design px
         x             = 34,
         radius        = 22,       -- corner radius, square shape only
@@ -74,7 +74,7 @@ HUDCFG = {
     },
 
     vitals = {
-        style         = "segments", -- "segments" (GTA IV) | "glass" (GTA V)
+        style         = "glass", -- "segments" (GTA IV) | "glass" (GTA V)
         height        = 44,
         segments      = 10,
         segmentGap    = 2,
@@ -85,7 +85,7 @@ HUDCFG = {
     },
 
     radio = {
-        style         = "classic",  -- "classic" | "glass"
+        style         = "glass",  -- "classic" | "glass"
         width         = 216,
         height        = 44,
         gapAbove      = 10,
@@ -112,7 +112,7 @@ HUDCFG = {
     },
 
     weapon = {
-        style         = "classic",  -- "classic" (big text) | "chip" (glass chip)
+        style         = "chip",  -- "classic" (big text) | "chip" (glass chip)
         chipWidth     = 168,
         chipHeight    = 30,
         nameSize      = 24,
@@ -121,7 +121,7 @@ HUDCFG = {
     },
 
     vehicle = {
-        style         = "classic",  -- "classic" (black strip) | "glass"
+        style         = "glass",  -- "classic" (black strip) | "glass"
         chipWidth     = 186,
         chipHeight    = 58,
         gapAbove      = 14,
