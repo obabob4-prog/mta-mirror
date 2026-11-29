@@ -1,0 +1,12 @@
+<zoneDefinitions>
+    <definition col="zxal_approach_ramp" flags="is_road" id="zxal_approach_ramp" lodDistance="700" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_bridge_deck" flags="is_road" id="zxal_bridge_deck" lodDistance="700" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_bridge_pier" flags="" id="zxal_bridge_pier" lodDistance="700" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_casino" flags="" id="zxal_casino" lodDistance="700" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_ground_s2" flags="is_road" id="zxal_ground_s2" lodDistance="1200" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_lod_box" flags="" id="zxal_lod_box" lodDistance="2000" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_midrise" flags="" id="zxal_midrise" lodDistance="700" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_road_24" flags="is_road" id="zxal_road_24" lodDistance="1200" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_rowhouse" flags="" id="zxal_rowhouse" lodDistance="700" txd="zxal_city" zone="zxal_s2"></definition>
+    <definition col="zxal_streetlight" flags="" id="zxal_streetlight" lodDistance="700" txd="zxal_city" zone="zxal_s2"></definition>
+</zoneDefinitions>
