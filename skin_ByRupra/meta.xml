@@ -1,0 +1,5 @@
+<meta>
+    <file src="ByRupra.txd" />
+    <file src="ByRupra.dff" />
+    <script src="replace.lua" type="client" />
+</meta>
