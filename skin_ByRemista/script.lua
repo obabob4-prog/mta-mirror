@@ -1,0 +1,6 @@
+addEventHandler('onClientResourceStart',resourceRoot,function () 
+txd = engineLoadTXD( 'ByRemista.txd' ) 
+engineImportTXD( txd, 50 ) 
+dff = engineLoadDFF('ByRemista.dff', 50) 
+engineReplaceModel( dff, 50 )
+end)
