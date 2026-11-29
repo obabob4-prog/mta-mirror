@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<meta>
+     <info author="ByOVER" type="misc" name="ByOVER_PALHACO" description="ByOVER_PALHACO" />
+     <script src="script.lua" type="client" />
+     <file src="ByOVER_PALHACO.txd" />
+     <file src="ByOVER_PALHACO.dff" />
+</meta>
