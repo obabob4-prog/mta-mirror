@@ -1,0 +1,33 @@
+<meta>
+    <info author="zx-map-team" name="ZX Alderney Expansion" version="0.1.0" type="script"
+          description="Independent removable Alderney expansion south of Liberty City. Test build: not autostarted, not verified in-game." />
+
+    <!-- Eagle Loader is already a startup resource in the original config.
+         The include only guarantees correct order if this resource is started manually in the isolated test config. -->
+    <include resource="eagleLoader" />
+
+    <script src="scripts/server.lua" type="server" cache="false" />
+    <script src="scripts/client.lua" type="client" cache="false" />
+
+    <!-- Eagle Loader scans this file when the resource starts client-side. -->
+    <file src="eagleZones.txt" type="client" />
+
+    <!-- Original procedurally generated archives; no Liberty City asset is copied. -->
+    <file src="imgs/dff.img" type="client" />
+    <file src="imgs/col.img" type="client" />
+    <file src="imgs/txd.img" type="client" />
+
+    <!-- Six approved streaming sectors, listed explicitly to avoid duplicate glob warnings. -->
+    <file src="zones/s1/s1.map" type="client" />
+    <file src="zones/s1/s1.definition" type="client" />
+    <file src="zones/s2/s2.map" type="client" />
+    <file src="zones/s2/s2.definition" type="client" />
+    <file src="zones/s3/s3.map" type="client" />
+    <file src="zones/s3/s3.definition" type="client" />
+    <file src="zones/s4/s4.map" type="client" />
+    <file src="zones/s4/s4.definition" type="client" />
+    <file src="zones/s5/s5.map" type="client" />
+    <file src="zones/s5/s5.definition" type="client" />
+    <file src="zones/s6/s6.map" type="client" />
+    <file src="zones/s6/s6.definition" type="client" />
+</meta>
